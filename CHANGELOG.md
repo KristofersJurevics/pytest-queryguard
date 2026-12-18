@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The GitHub Action installed the plugin with `python -m pip`, which fails with "No module named pip" in an environment created by uv (`uv sync`, `uv venv`). It now uses pip when the environment has it, else `uv pip install`, else `ensurepip`, and fails with a message naming both fixes when none works. The action repository got this fix after 1.2.0 (its PR #2); the copy in `action/` now matches it, so a release no longer reverts it.
+
 ## [1.3.0] - 2026-12-18
 
 CI reports and checks: a GitLab Code Quality report, a command that fails CI
