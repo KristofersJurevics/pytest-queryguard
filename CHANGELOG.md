@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-18
+
+CI reports and checks: a GitLab Code Quality report, a command that fails CI
+when a change adds baseline entries, and the baseline and per-test JSON report
+under Django's own test runner. `assert_queries_do_not_grow()` now warns when
+no statement ran at any size. The in-application mode can report a sync
+session used inside an event loop, and the static check reads Django code
+(both experimental). Django queries built from a related manager are reported
+as queries of their own, with a `Prefetch` fix.
+
 ### Added
 
 - The `sync-in-async` check runs in the in-application mode: `sync_in_async="on"` (a new `Settings` field, `"off"` by default, experimental) reports a sync SQLAlchemy `Session` or `Engine` used inside a running event loop on every request of `QueryGuardASGI` and in `track()` units, one finding per application function, labelled and located as in tests (the nearest `async def` of the application), in the log, warnings, report callables, the panel and the page. The marked statements stay in each request's own collector, so concurrent requests keep their own findings ([In-application mode](docs/in-app.md#a-sync-session-in-async-code)).
@@ -3733,7 +3743,8 @@ First release.
 - An internal error disables the plugin with a single warning instead of
   failing the test suite.
 
-[Unreleased]: https://github.com/MaciejZiel/pytest-queryguard/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/MaciejZiel/pytest-queryguard/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/MaciejZiel/pytest-queryguard/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/MaciejZiel/pytest-queryguard/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/MaciejZiel/pytest-queryguard/compare/v1.2.0rc3...v1.2.0
 [1.2.0rc3]: https://github.com/MaciejZiel/pytest-queryguard/compare/v1.2.0rc2...v1.2.0rc3
