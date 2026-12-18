@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- With Django older than 5.2 (the `django` extra requires 5.2, a plain `pip install pytest-queryguard` does not), the Django integration stopped measuring on its first patch with an internal error (`KeyError: 'handle'` on Django 3.2) and asked for a bug report. It now checks the version before patching and says which version it needs and which it found, as it already did for SQLAlchemy older than 2.0.13.
+- With Django older than 5.2 (the `django` extra requires 5.2, a plain `pip install pytest-queryguard` does not), the Django integration stopped measuring on its first patch with an internal error (`KeyError: 'handle'` on Django 3.2) and asked for a bug report. It now checks the version before patching and says which version it needs and which it found, as it already did for SQLAlchemy older than 2.0.13; the in-application mode logs the same, without asking for a bug report.
 
 ## [1.3.0] - 2026-12-18
 
