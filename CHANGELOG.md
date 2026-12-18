@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- With Django older than 5.2 (the `django` extra requires 5.2, a plain `pip install pytest-queryguard` does not), the Django integration stopped measuring on its first patch with an internal error (`KeyError: 'handle'` on Django 3.2) and asked for a bug report. It now checks the version before patching and says which version it needs and which it found, as it already did for SQLAlchemy older than 2.0.13; the in-application mode logs the same, without asking for a bug report.
 - The GitHub Action installed the plugin with `python -m pip`, which fails with "No module named pip" in an environment created by uv (`uv sync`, `uv venv`). It now uses pip when the environment has it, else `uv pip install`, else `ensurepip`, and fails with a message naming both fixes when none works. The action repository got this fix after 1.2.0 (its PR #2); the copy in `action/` now matches it, so a release no longer reverts it.
 
 ## [1.3.0] - 2026-12-18
