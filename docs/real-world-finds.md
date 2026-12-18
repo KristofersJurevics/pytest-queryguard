@@ -3,7 +3,7 @@
 pytest-queryguard was run on the test suites of open-source Django and
 SQLAlchemy projects. Where a finding grew with the number of rows, I wrote a
 test that loads the page with 1 row and with several, fixed the code and
-opened a pull request upstream. These are the 32 pull requests so far
+opened a pull request upstream. These are the 35 pull requests so far
 that are about query counts; 9 are merged and the rest are waiting for the
 maintainers. Merged ones come first.
 
@@ -22,6 +22,7 @@ links go to the live pull requests.
 | Spirit | admin closed topics, 20 topics | 36 → 6 | [#355](https://github.com/nitely/Spirit/pull/355) | Merged |
 | django-comments-xtd | comment list API, 6 comments | 23 → 5 | [#600](https://github.com/danirus/django-comments-xtd/pull/600) | Merged |
 | Mealie | seeding 640 foods (`create_many`) | 3026 → 115 | [#9173](https://github.com/mealie-recipes/mealie/pull/9173) | In&nbsp;review |
+| calibre-web | book list and OPDS feed, 60 books | 491 → 27 | [#3791](https://github.com/janeczku/calibre-web/pull/3791) | In&nbsp;review |
 | django-guardian | orphan permission cleanup, 200 permissions | 202 → 3 | [#1080](https://github.com/django-guardian/django-guardian/pull/1080) | In&nbsp;review |
 | django-import-export | export with a many-to-many column, 200 books | 201 → 3 | [#2253](https://github.com/django-import-export/django-import-export/pull/2253) | In&nbsp;review |
 | Apache Superset | chart list API, 20 charts | 133 → 55 | [#47365](https://github.com/apache/superset/pull/47365) | In&nbsp;review |
@@ -31,10 +32,12 @@ links go to the live pull requests.
 | Apache Airflow | bulk delete of Dag runs, 20 runs | 89 → 12 | [#78692](https://github.com/apache/airflow/pull/78692) | In&nbsp;review |
 | doccano | example list API, annotator view | 68 → 13 | [#2513](https://github.com/doccano/doccano/pull/2513) | In&nbsp;review |
 | Wagtail CRX | index page, 10 child pages, no cache | 59 → 41 | [#720](https://github.com/coderedcorp/coderedcms/pull/720) | In&nbsp;review |
+| ChatterBot | one reply, 50 matching statements | 54 → 5 | [#2512](https://github.com/gunthercox/ChatterBot/pull/2512) | In&nbsp;review |
 | Baby Buddy | diaper change list, 21 rows | 52 → 11 | [#1207](https://github.com/babybuddy/babybuddy/pull/1207) | In&nbsp;review |
 | CTFd | submissions list API, 6 solves | 48 → 6-7 | [#3172](https://github.com/CTFd/CTFd/pull/3172) | In&nbsp;review |
 | django-oscar | dashboard product alerts, 20 rows | 47 → 7 | [#4660](https://github.com/django-oscar/django-oscar/pull/4660) | In&nbsp;review |
 | django-notifications | live notification list, 15 rows | 39 → 7 | [#419](https://github.com/django-notifications/django-notifications/pull/419) | In&nbsp;review |
+| Dify | embedding cache lookup while indexing, 31 chunks | 31 → 1 | [#48894](https://github.com/langgenius/dify/pull/48894) | In&nbsp;review |
 | mediacms | search API, 7 results | 26 → 14 | [#1678](https://github.com/mediacms-io/mediacms/pull/1678) | In&nbsp;review |
 | wger | ingredient overview, 20 rows | 22 → 2 | [#2630](https://github.com/wger-project/wger/pull/2630) | In&nbsp;review |
 | FlaskBB | profile topic list, 6 topics | 16 → 6 | [#770](https://github.com/flaskbb/flaskbb/pull/770) | In&nbsp;review |
