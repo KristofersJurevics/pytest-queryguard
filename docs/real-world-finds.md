@@ -3,7 +3,7 @@
 pytest-queryguard was run on the test suites of open-source Django and
 SQLAlchemy projects. Where a finding grew with the number of rows, I wrote a
 test that loads the page with 1 row and with several, fixed the code and
-opened a pull request upstream. These are the 35 pull requests so far
+opened a pull request upstream. These are the 36 pull requests so far
 that are about query counts; 9 are merged and the rest are waiting for the
 maintainers. Merged ones come first.
 
@@ -45,6 +45,7 @@ links go to the live pull requests.
 | Yamtrack | custom list admin, 6 lists | 16 → 4 | [#1847](https://github.com/FuzzyGrim/Yamtrack/pull/1847) | In&nbsp;review |
 | I Hate Money | bill export, 6 bills | 14 → 3 | [#1489](https://github.com/spiral-project/ihatemoney/pull/1489) | In&nbsp;review |
 | dj-stripe | subscription admin, 6 rows | 14 → 2 | [#2268](https://github.com/dj-stripe/dj-stripe/pull/2268) | In&nbsp;review |
+| Flask-Admin | editable list with a relation column, 10 rows | 13 → 4 | [#3029](https://github.com/pallets-eco/flask-admin/pull/3029) | In&nbsp;review |
 | django-oauth-toolkit | application admin, 7 apps | 12 → 5 | [#2001](https://github.com/django-oauth/django-oauth-toolkit/pull/2001) | In&nbsp;review |
 | django-push-notifications | device admin, 5 devices | 8 → 3 | [#839](https://github.com/django-commons/django-push-notifications/pull/839) | In&nbsp;review |
 
