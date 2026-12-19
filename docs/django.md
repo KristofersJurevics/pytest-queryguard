@@ -24,6 +24,9 @@ It needs Django 5.2, 6.0 or 6.1 and works next to
 import. A project that already runs its tests with pytest-django is checked
 from the next run on.
 
+The [runnable SQLite example](https://github.com/MaciejZiel/pytest-queryguard/tree/main/examples/django-n-plus-one)
+shows the failing test and the passing `select_related()` version without a database server.
+
 A model with a foreign key:
 
 ```python

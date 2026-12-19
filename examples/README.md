@@ -6,6 +6,7 @@ test that passes after the fix, so you can see a finding and its cure.
 | Directory | Shows |
 |---|---|
 | [sync-n-plus-one](sync-n-plus-one) | Sync SQLAlchemy: a lazy-load N+1, a loop of `session.get()` and a query budget |
+| [django-n-plus-one](django-n-plus-one) | Django ORM: a lazy-load N+1 fixed with `select_related`, using SQLite |
 | [async-fastapi](async-fastapi) | An async FastAPI endpoint with an N+1, tested through `TestClient` |
 | [flask-sqlalchemy](flask-sqlalchemy) | A Flask-SQLAlchemy route with an N+1, tested through Flask's `test_client()` |
 | [fastapi-dependency-override](fastapi-dependency-override) | FastAPI sessions replaced with `dependency_overrides`; `TestClient` and `httpx.AsyncClient` tests |
@@ -27,4 +28,4 @@ $ pytest tests/test_orders_fixed.py  # passes: the fix
 Every example is run by `tests/test_examples.py` in CI, which checks that the
 `test_orders.py` style files fail with the expected message and that the
 `_fixed` files pass. The PostgreSQL example is skipped when `QUERYGUARD_PG_URL`
-is not set.
+is not set. The Django example needs the `django` extra and pytest-django.

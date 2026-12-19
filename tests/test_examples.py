@@ -77,6 +77,26 @@ def test_sync_example() -> None:
     assert "3 passed" in fixed.stdout
 
 
+def test_django_example() -> None:
+    pytest.importorskip("django")
+    pytest.importorskip("pytest_django")
+    example = EXAMPLES / "django-n-plus-one"
+    broken = run(example, "tests/test_books.py")
+    assert broken.returncode == 1, broken.stdout + broken.stderr
+    assert_in_output_and_readme(
+        example,
+        broken,
+        [
+            "queryguard: N+1 detected",
+            "Book.author was lazy-loaded 3 times",
+            "first at library/catalog.py:6 in book_lines",
+        ],
+    )
+    fixed = run(example, "tests/test_books_fixed.py")
+    assert fixed.returncode == 0, fixed.stdout + fixed.stderr
+    assert "1 passed" in fixed.stdout
+
+
 def test_async_fastapi_example() -> None:
     pytest.importorskip("fastapi")
     pytest.importorskip("httpx")
