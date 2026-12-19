@@ -1,0 +1,35 @@
+name: Verify the offline Django example
+
+on:
+  push:
+    branches: [verify/django-sqlite-example]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 77e05e6846160dc885c773263fb2cbd7d7f3ad43
+          persist-credentials: false
+      - run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 77e05e6846160dc885c773263fb2cbd7d7f3ad43
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+        with:
+          python-version: "3.10"
+          enable-cache: false
+      - run: uv sync
+      - run: uv pip install "sqlalchemy==2.0.*" sqlmodel "pytest==8.0.*"
+      - name: Upstream oldest-supported full-suite commands
+        run: |
+          uv run --no-sync coverage run -m pytest -q
+          uv run --no-sync coverage report
+      - name: Run the added example on Django 5.2
+        run: |
+          uv sync --group django
+          uv pip install "django==5.2.*"
+          uv run --no-sync pytest -q tests/test_examples.py::test_django_example
