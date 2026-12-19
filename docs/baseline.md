@@ -165,10 +165,11 @@ An entry is the identity of a finding: kind, label, file and function.
 - The report, `--queryguard-json`, SARIF and the `queryguard_ignore` option
   and marker keep the label as the finding has it; only the baseline uses the
   form above.
-- The function name of a finding in a list comprehension is `<listcomp>` on
-  Python 3.10 and 3.11 and the enclosing function from 3.12 on, so that part
-  of an entry still depends on the Python version: record the baseline with
-  the Python your CI uses, or write code under baseline with plain loops.
+- A finding in a list, dict or set comprehension is named after the function
+  the comprehension is written in, on every supported Python (since 0.8.0;
+  before 3.12 a comprehension runs in a frame of its own called `<listcomp>`).
+  A baseline recorded on 3.11 therefore matches on 3.12 and later. A generator
+  expression keeps its own frame, `<genexpr>`, on every version.
 - The entries are sorted and the file ends with a newline, so running the
   update twice gives the same bytes and a diff shows only real changes.
 - Other keys in an entry, or at the top of the file, are ignored when the
